@@ -24,5 +24,13 @@ app.get("/health", (req, res) => {
         message: "Tomato Live API is running"
     });
 });
+const authRoutes = require("./routes/authRoutes");
+const { errorHandler } = require("./utils/errors");
 
+app.use("/api/auth", authRoutes);
+
+app.use((req, res) => {
+    res.status(404).json({ error: { code: "NOT_FOUND", message: "Route not found" } });
+});
+app.use(errorHandler);
 module.exports = app;
