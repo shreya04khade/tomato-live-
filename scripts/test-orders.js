@@ -1,9 +1,9 @@
 const call = async (path, body, headers = {}) => {
-    const res = await fetch("http://localhost:3000/api/" + path, {
+    (process.argv[2] || "http://localhost:3000") + "/api/" + path, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...headers },
         body: JSON.stringify(body)
-    });
+    };
     return { code: res.status, data: await res.json() };
 };
 
