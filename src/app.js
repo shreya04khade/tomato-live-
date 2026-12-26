@@ -28,7 +28,7 @@ const authRoutes = require("./routes/authRoutes");
 const { errorHandler } = require("./utils/errors");
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/orders", require("./routes/orderRoutes"));
 app.use((req, res) => {
     res.status(404).json({ error: { code: "NOT_FOUND", message: "Route not found" } });
 });
